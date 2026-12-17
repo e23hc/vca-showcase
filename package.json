@@ -1,0 +1,28 @@
+{
+  "name": "visual-change-assurance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Visual Change Assurance: deterministic architectural delta, conformance evaluation, source-backed evidence, and interactive visual inspection.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter \"./packages/*\" build",
+    "typecheck": "pnpm run build:packages && pnpm -r --if-present typecheck",
+    "test": "pnpm run build:packages && pnpm -r --workspace-concurrency=1 --if-present test",
+    "build": "pnpm -r --if-present build",
+    "dev": "pnpm --filter @vca/engine build && pnpm --filter @vca/web dev",
+    "check:self": "node packages/cli/dist/bin.js check --scenario examples/self-assurance --observed examples/self-assurance/observed-clean.json --changed-files examples/self-assurance/changed-files-clean.json --repo-root .",
+    "check:drift": "node packages/cli/dist/bin.js check --scenario examples/self-assurance --observed examples/self-assurance/observed-drifted.json --repo-root .",
+    "extract:demo-clean": "node packages/cli/dist/bin.js extract --repo-root examples/ts-order-service/clean --config examples/ts-order-service/architecture/architecture.config.json --format text",
+    "extract:demo-drift": "node packages/cli/dist/bin.js extract --repo-root examples/ts-order-service/drifted --config examples/ts-order-service/architecture/architecture.config.json --format text",
+    "check:architecture": "node scripts/check-self-architecture.mjs",
+    "verify:ci": "node scripts/verify-ci-scenarios.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
