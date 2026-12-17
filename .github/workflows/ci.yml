@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     name: Typecheck, Test, Build, and Architecture Verification
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,3 +45,65 @@ jobs:
 
       - name: Run reproducible architecture extraction and conformance checks
         run: pnpm verify:ci
+
+  docker-smoke:
+    name: Docker Build and Non-Root Smoke Test
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build static web container image
+        run: docker build --target web -t vca-web:ci .
+
+      - name: Verify non-root image user
+        run: |
+          IMAGE_USER="$(docker inspect -f '{{.Config.User}}' vca-web:ci)"
+          echo "Configured image user: ${IMAGE_USER}"
+          test -n "${IMAGE_USER}"
+          test "${IMAGE_USER}" != "0"
+          test "${IMAGE_USER}" != "root"
+
+      - name: Run hardened container and verify HTTP endpoints
+        run: |
+          docker run -d --name vca-smoke \
+            --read-only \
+            --tmpfs /tmp \
+            --tmpfs /var/cache/nginx \
+            --tmpfs /var/run \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            -p 127.0.0.1:8080:8080 \
+            vca-web:ci
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/ | grep -q 'id="root"'; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'id="root"'
+          curl -fsSI http://127.0.0.1:8080/ | grep -qi 'x-content-type-options: nosniff'
+
+          # Dev-only source verification middleware must not exist in the production container
+          VERIFY_STATUS="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/verify-scenario)"
+          test "${VERIFY_STATUS}" = "404"
+
+          # Verify built JavaScript asset is served cleanly
+          JS_PATH="$(curl -fsS http://127.0.0.1:8080/ | sed -n 's/.*src="\(\/assets\/[^"]*\.js\)".*/\1/p' | head -n 1)"
+          test -n "${JS_PATH}"
+          curl -fsS "http://127.0.0.1:8080${JS_PATH}" >/dev/null
+
+      - name: Print container logs and clean up
+        if: always()
+        run: |
+          docker logs vca-smoke || true
+          docker rm -f vca-smoke || true

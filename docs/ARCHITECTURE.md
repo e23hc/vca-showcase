@@ -67,7 +67,7 @@ Key points:
 - **`@vca/engine/node` (`packages/engine/src/node/index.ts`)** verifies repository source citations (for both components and connections) against the working tree or a pinned Git revision.
 - **`@vca/extractor-ts` (`packages/extractor-ts/src/index.ts`)** isolates TypeScript Compiler API static extraction (`extractTypeScriptArchitecture`) behind a Node-only package boundary, reading either local files or a pinned Git commit via `git cat-file`.
 - **`@vca/cli`** depends on `@vca/engine`, `@vca/engine/node`, and `@vca/extractor-ts`; its only other imports are Node built-ins.
-- **`@vca/web`** depends on `@vca/engine` and React 19. It consumes both authored scenarios and real CLI-extracted TypeScript snapshots (`apps/web/src/scenarios/extracted-order-*.json` + `evidence-order-*.json`). During `vite dev`, `/api/verify-scenario` calls `verifyArchitectureSources` server-side for repository-local scenarios.
+- **`@vca/web`** depends on `@vca/engine` and React 19. It consumes both authored scenarios and real CLI-extracted TypeScript snapshots (`apps/web/src/scenarios/extracted-order-*.json` + `evidence-order-*.json`). During `vite dev`, `/api/verify-scenario` in `apps/web/vite.config.ts` calls `verifyArchitectureSources` server-side for repository-local scenarios; because `vite.config.ts` executes strictly on Node at dev time, it is intentionally outside the browser-only `apps/web/src/**` scope checked by `architecture/vca.config.json`. The containerized deployment (`Dockerfile`, `docker/nginx.conf`, `compose.yaml`) serves the static `@vca/web` build only, without Node or `/api/verify-scenario`.
 
 ## Evaluation Data Flow
 
@@ -145,7 +145,7 @@ EvaluationReport
    - **`EvidenceInspector`** — selected element details, finding evidence, source citations/excerpts, and dependency path view.
    - **`CustomLoaderModal`** — loads user-supplied snapshots as a new in-browser scenario.
 
-In development (`vite dev`), `App.tsx` calls `/api/verify-scenario` (implemented in `apps/web/vite.config.ts`) to live-verify citations against the repository via `@vca/engine/node`; in tests and static builds, it keeps the inline evidence fixtures.
+In development (`vite dev`), `App.tsx` calls `/api/verify-scenario` (implemented in `apps/web/vite.config.ts`) to live-verify citations against the repository via `@vca/engine/node`; in production static builds and the Docker container (`nginx-unprivileged`), no Node backend is present (`/api/verify-scenario` returns `404`), and the workbench uses the pre-verified evidence fixtures bundled with each built-in scenario.
 
 ## Repository Self-Audit
 

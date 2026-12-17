@@ -20,6 +20,8 @@ VCA makes architectural intent and actual implementation directly comparable wit
 
 ## 2-Minute Local Quickstart
 
+### Option A — Native Execution (Full CLI, Extraction, Live Source Verification & Workbench)
+
 Requirements: **Node.js >= 22** and **pnpm 10.x** (`corepack enable`).
 
 ```bash
@@ -40,7 +42,29 @@ pnpm dev
 | `pnpm test` | Runs Vitest across `@vca/engine`, `@vca/web`, `@vca/extractor-ts` (including self-architecture enforcement), and `@vca/cli`. |
 | `pnpm verify:ci` | Portable Node CI gate: extracts clean/drifted TypeScript demo projects (`exit 0` vs `exit 1`), runs self-audit clean/drifted scenarios, and validates VCA's own live workspace architecture. |
 | `pnpm check:architecture` | Runs `vca extract` + `vca check` directly on VCA's own codebase against `architecture/vca-baseline.json` and `architecture/vca-policy.json`. |
-| `pnpm dev` | Opens the interactive visual workbench with live source verification against disk. |
+| `pnpm dev` | Opens the interactive visual workbench at `http://127.0.0.1:5179` with live source verification against disk. |
+
+### Option B — Containerized Execution (Static Workbench via Docker Compose)
+
+Requirements: **Docker Engine** with Compose v2 (no credentials, no privileged flags, and no host filesystem mounts required).
+
+```bash
+docker compose up --build
+```
+
+Then open **`http://127.0.0.1:8080`** in your browser (`docker compose down` to stop).
+
+The container builds `apps/web/dist` in a multi-stage Node 22 build stage and serves only the static browser bundle from non-root `nginxinc/nginx-unprivileged:1.27-alpine` (UID `101`, bound to `127.0.0.1:8080`, `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, security headers enabled).
+
+### Containerized vs. Native Execution
+
+| Capability | Docker (`compose.yaml`) | Native (`pnpm dev` / `vca` CLI) |
+| --- | --- | --- |
+| Interactive workbench, built-in scenarios (`Self-Audit`, `TS Extracted Demo`) | Full support via pre-verified evidence bundles | Full support |
+| Client-side evaluation, `Custom JSON...` snapshots, Markdown/JSON export | Runs identically in-browser (`@vca/engine`) | Runs identically |
+| Live repository source citation verification & TypeScript extraction (`@vca/engine/node`, `@vca/extractor-ts`) | **Excluded intentionally** — container has no Node runtime or `/api/verify-scenario` endpoint (returns `404`), and requires no host mounts | Live on working tree or pinned Git commit (`--repo-root`, `--revision`) |
+
+Keeping live filesystem/Git verification native preserves VCA's browser-safe core boundary inside the production image while allowing safe offline evaluation of the workbench in Docker.
 
 ---
 

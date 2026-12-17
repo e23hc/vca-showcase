@@ -35,10 +35,16 @@ function localSourceVerifyPlugin(): Plugin {
             res.end(JSON.stringify({ error: 'Snapshot file not found' }));
             return;
           }
-          const snapshot = JSON.parse(readFileSync(full, 'utf8')) as ArchitectureSnapshot;
-          const result = verifyArchitectureSources(snapshot, { repoRoot });
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify(result));
+          try {
+            const snapshot = JSON.parse(readFileSync(full, 'utf8')) as ArchitectureSnapshot;
+            const result = verifyArchitectureSources(snapshot, { repoRoot });
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify(result));
+          } catch (error) {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }));
+          }
           return;
         }
 

@@ -72,6 +72,9 @@ function readWorkingTreeFile(repoRoot: string, sourcePath: string): FileRead {
 }
 
 function readGitFile(repoRoot: string, revision: string, sourcePath: string): FileRead {
+  if (revision.trim() === '' || revision.startsWith('-')) {
+    return { ok: false, status: 'invalid-path', reason: 'invalid git revision' };
+  }
   try {
     const output = execFileSync(
       'git',

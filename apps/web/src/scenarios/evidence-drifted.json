@@ -113,6 +113,9 @@
       "excerpt": {
         "startLine": 224,
         "lines": [
+          "    || (a.line ?? 0) - (b.line ?? 0)",
+          "    || (a.endLine ?? a.line ?? 0) - (b.endLine ?? b.line ?? 0)",
+          "    || strings(a.status, b.status)",
           "  );",
           "}",
           "",
@@ -121,10 +124,7 @@
           "  options: VerifyArchitectureSourcesOptions,",
           "): SourceVerificationResult {",
           "  const rawComponents =",
-          "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)",
-          "      ? (snapshot as { components?: unknown }).components",
-          "      : undefined;",
-          "  const components = Array.isArray(rawComponents) ? rawComponents : [];"
+          "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)"
         ]
       }
     },
@@ -274,6 +274,9 @@
         "excerpt": {
           "startLine": 224,
           "lines": [
+            "    || (a.line ?? 0) - (b.line ?? 0)",
+            "    || (a.endLine ?? a.line ?? 0) - (b.endLine ?? b.line ?? 0)",
+            "    || strings(a.status, b.status)",
             "  );",
             "}",
             "",
@@ -282,10 +285,7 @@
             "  options: VerifyArchitectureSourcesOptions,",
             "): SourceVerificationResult {",
             "  const rawComponents =",
-            "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)",
-            "      ? (snapshot as { components?: unknown }).components",
-            "      : undefined;",
-            "  const components = Array.isArray(rawComponents) ? rawComponents : [];"
+            "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)"
           ]
         }
       }
