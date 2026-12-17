@@ -241,11 +241,16 @@ describe('Visual Change Assurance workbench', () => {
     expect(screen.getByTestId('advisory-verdict')).toHaveTextContent('Fail');
 
     const canvas = screen.getByTestId('explorer-canvas');
-    expect(canvas.querySelector('[data-node-id="alpha"]')).not.toBeNull();
+    const alpha = canvas.querySelector('[data-node-id="alpha"]');
+    expect(alpha).not.toBeNull();
     const beta = canvas.querySelector('[data-node-id="beta"]');
     expect(beta).not.toBeNull();
     expect(beta).toHaveAttribute('data-state', 'unplanned');
     expect(screen.getAllByText(expected.findings[0]!.title).length).toBeGreaterThan(0);
+
+    // Custom snapshots never claim verification against VCA's own repository.
+    fireEvent.click(alpha!);
+    expect(within(screen.getByTestId('evidence-section')).getByText('Not verified locally')).toBeInTheDocument();
   });
 
   it('surfaces extracted static import provenance, dependency kind, and verified code excerpt for ts-order-drifted and passes for ts-order-clean', () => {

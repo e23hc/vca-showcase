@@ -150,36 +150,24 @@ export function App() {
     [route],
   );
 
-  // Optional live source verification against the local dev server repository.
-  // Tests and static builds ignore missing endpoints silently.
+  // Optional live source verification for built-in repository scenarios under `vite dev`.
+  // External/custom snapshots are never verified against this repository's files.
   useEffect(() => {
     if (!devServerEnabled() || typeof fetch !== 'function') return;
     const scenario = activeScenario;
     const snapshotPath = scenario.repoSnapshotPath;
-    const hasVerification = scenario.input.sourceVerification !== undefined;
-    if (!snapshotPath && hasVerification) return;
+    if (!snapshotPath) return;
 
     let cancelled = false;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
 
     const run = async () => {
       try {
-        let response: Response;
-        if (snapshotPath) {
-          const init: RequestInit = controller ? { signal: controller.signal } : {};
-          response = await fetch(
-            `/api/verify-scenario?path=${encodeURIComponent(snapshotPath)}`,
-            init,
-          );
-        } else {
-          const init: RequestInit = {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ snapshot: scenario.input.observed }),
-            ...(controller ? { signal: controller.signal } : {}),
-          };
-          response = await fetch('/api/verify-scenario', init);
-        }
+        const init: RequestInit = controller ? { signal: controller.signal } : {};
+        const response = await fetch(
+          `/api/verify-scenario?path=${encodeURIComponent(snapshotPath)}`,
+          init,
+        );
         if (!response.ok) return;
         const result = (await response.json()) as SourceVerificationResult;
         if (!cancelled && result && Array.isArray(result.checks)) {

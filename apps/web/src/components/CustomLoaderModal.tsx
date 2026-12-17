@@ -265,7 +265,9 @@ export function CustomLoaderModal({ open, onClose, onSubmit }: CustomLoaderModal
             </h2>
             <p className="mt-1 text-small leading-5 text-ink-muted">
               Paste architecture snapshots (or load JSON files). Evaluation runs live in your
-              browser with the shared @vca/engine — nothing is uploaded.
+              browser with the shared @vca/engine — nothing is uploaded. Source citations remain
+              marked Not verified locally; use <code>vca check --repo-root &lt;path&gt;</code>{' '}
+              for live verification against a repository.
             </p>
           </div>
           <button

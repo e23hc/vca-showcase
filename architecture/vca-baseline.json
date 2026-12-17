@@ -223,12 +223,12 @@
         {
           "path": "apps/web/src/App.tsx",
           "line": 1,
-          "end_line": 452
+          "end_line": 440
         },
         {
           "path": "apps/web/src/components/CustomLoaderModal.tsx",
           "line": 1,
-          "end_line": 377
+          "end_line": 379
         },
         {
           "path": "apps/web/src/components/EvidenceInspector.tsx",
