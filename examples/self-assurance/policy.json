@@ -1,0 +1,18 @@
+[
+  {
+    "id": "no-node-verifier-in-browser",
+    "kind": "forbid-connection",
+    "description": "Browser UI components must not directly depend on Node-only source verification.",
+    "severity": "error",
+    "from": { "type": "frontend" },
+    "to": { "id": "source-verifier" }
+  },
+  {
+    "id": "require-component-sources",
+    "kind": "require-sources",
+    "description": "Every observed non-external component must cite at least one source path.",
+    "severity": "warning",
+    "excludeTypes": ["external"],
+    "excludeTags": ["planned"]
+  }
+]

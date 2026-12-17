@@ -1,0 +1,121 @@
+{
+  "title": "Visual Change Assurance — Live Extracted Architecture",
+  "subtitle": "Automatically extracted by @vca/extractor-ts from VCA workspace packages and apps",
+  "tsconfig": "architecture/tsconfig.vca.json",
+  "ignorePatterns": [
+    "**/__tests__/**",
+    "**/*.test.*",
+    "**/dist/**",
+    "**/node_modules/**",
+    "apps/web/src/vite-env.d.ts"
+  ],
+  "ignoreImportPatterns": [
+    "**/*.css",
+    "**/*.json",
+    "../vendor/archify/**"
+  ],
+  "ignoreExternalPackages": true,
+  "components": [
+    {
+      "id": "web-ui",
+      "type": "frontend",
+      "tag": "WEB",
+      "icon": "react",
+      "label": "Interactive Workbench",
+      "sublabel": "React 19 SVG Explorer + Evidence Inspector",
+      "pos": [40, 80],
+      "size": [220, 68],
+      "paths": ["apps/web/src/**"],
+      "fields": {
+        "description": "Browser-safe React + Tailwind inspection workbench.",
+        "constraint": "Must never import @vca/engine/node, @vca/extractor-ts, or @vca/cli."
+      }
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "tag": "CLI",
+      "icon": "node-js",
+      "label": "vca CLI",
+      "sublabel": "Node CLI runner (0 / 1 / 2 exit codes)",
+      "pos": [40, 260],
+      "size": [220, 68],
+      "paths": ["packages/cli/src/*.ts"],
+      "fields": {
+        "description": "Command-line entrypoint invoking @vca/engine and @vca/extractor-ts."
+      }
+    },
+    {
+      "id": "extractor-ts",
+      "type": "backend",
+      "tag": "EXT",
+      "icon": "typescript",
+      "label": "TS Static Extractor",
+      "sublabel": "Compiler-API dependency extraction",
+      "pos": [340, 280],
+      "size": [220, 68],
+      "paths": ["packages/extractor-ts/src/*.ts"],
+      "fields": {
+        "description": "Node-only static architecture extractor using the TypeScript Compiler API."
+      }
+    },
+    {
+      "id": "engine-core",
+      "type": "backend",
+      "tag": "CORE",
+      "icon": "typescript",
+      "label": "Evaluation Engine",
+      "sublabel": "Pure isomorphic core (zero deps)",
+      "pos": [340, 120],
+      "size": [220, 68],
+      "paths": ["packages/engine/src/*.ts"],
+      "fields": {
+        "description": "Single deterministic evaluation and explorer model shared by CLI and Web UI.",
+        "constraint": "Zero runtime dependencies and zero node:* imports."
+      }
+    },
+    {
+      "id": "engine-node",
+      "type": "security",
+      "tag": "NODE",
+      "icon": "node-js",
+      "label": "Source Evidence Verifier",
+      "sublabel": "Repo path & git revision line-range checks",
+      "pos": [640, 280],
+      "size": [220, 68],
+      "paths": ["packages/engine/src/node/*.ts"],
+      "fields": {
+        "description": "Node-only source verifier for citations on disk or pinned git commits."
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser-safe Core",
+      "wraps": ["web-ui", "engine-core"]
+    },
+    {
+      "kind": "region",
+      "label": "Node Runtime",
+      "wraps": ["cli", "extractor-ts", "engine-node"]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "overall",
+      "label": "Full System",
+      "elements": ["web-ui", "cli", "extractor-ts", "engine-core", "engine-node"]
+    },
+    {
+      "id": "browser-safe",
+      "label": "Browser-safe Boundary",
+      "elements": ["web-ui", "engine-core"]
+    },
+    {
+      "id": "node-runtime",
+      "label": "Node Extraction & CLI Pipeline",
+      "elements": ["cli", "extractor-ts", "engine-core", "engine-node"]
+    }
+  ]
+}

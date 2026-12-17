@@ -1,0 +1,33 @@
+[
+  {
+    "id": "no-api-to-infrastructure",
+    "kind": "forbid-connection",
+    "description": "API controllers must not import infrastructure repositories directly; route through application.",
+    "severity": "error",
+    "from": { "id": "api" },
+    "to": { "id": "infrastructure" }
+  },
+  {
+    "id": "no-domain-to-infrastructure",
+    "kind": "forbid-connection",
+    "description": "Domain entities must remain isolated from infrastructure.",
+    "severity": "error",
+    "from": { "id": "domain" },
+    "to": { "id": "infrastructure" }
+  },
+  {
+    "id": "no-domain-to-api",
+    "kind": "forbid-connection",
+    "description": "Domain entities must not depend on the API layer.",
+    "severity": "error",
+    "from": { "id": "domain" },
+    "to": { "id": "api" }
+  },
+  {
+    "id": "require-observed-sources",
+    "kind": "require-sources",
+    "description": "Observed components must cite verified source modules.",
+    "severity": "warning",
+    "excludeTags": ["planned"]
+  }
+]

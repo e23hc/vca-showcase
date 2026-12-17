@@ -1,0 +1,30 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "baseUrl": "..",
+    "paths": {
+      "@vca/engine": ["packages/engine/src/index.ts"],
+      "@vca/engine/node": ["packages/engine/src/node/index.ts"],
+      "@vca/extractor-ts": ["packages/extractor-ts/src/index.ts"]
+    }
+  },
+  "include": [
+    "../packages/engine/src/**/*.ts",
+    "../packages/extractor-ts/src/**/*.ts",
+    "../packages/cli/src/**/*.ts",
+    "../apps/web/src/**/*.ts",
+    "../apps/web/src/**/*.tsx"
+  ],
+  "exclude": [
+    "../**/__tests__/**",
+    "../**/*.test.*",
+    "../**/dist/**",
+    "../**/node_modules/**"
+  ]
+}

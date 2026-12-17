@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Visual Change Assurance — Self Architecture",
+    "subtitle": "Baseline architecture of @vca/engine, @vca/cli, and @vca/web"
+  },
+  "components": [
+    {
+      "id": "web-ui",
+      "type": "frontend",
+      "tag": "WEB",
+      "icon": "react",
+      "label": "Interactive Workbench",
+      "sublabel": "React 19 + SVG Explorer + Evidence Inspector",
+      "pos": [40, 120],
+      "size": [220, 68],
+      "sources": [
+        { "path": "apps/web/src/styles/tokens.css", "line": 1, "end_line": 20 }
+      ],
+      "fields": {
+        "description": "Browser-based visual inspection workbench consuming @vca/engine directly.",
+        "constraint": "Must stay isomorphic-only; never import Node filesystem or git APIs."
+      }
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "tag": "CLI",
+      "icon": "node-js",
+      "label": "vca CLI",
+      "sublabel": "Zero-dep Node command runner",
+      "pos": [40, 280],
+      "size": [220, 68],
+      "sources": [
+        { "path": "packages/cli/src/run.ts", "line": 469, "end_line": 488 }
+      ],
+      "fields": {
+        "description": "Thin CLI runner over @vca/engine returning deterministic exit codes 0, 1, or 2."
+      }
+    },
+    {
+      "id": "engine-core",
+      "type": "backend",
+      "tag": "CORE",
+      "icon": "typescript",
+      "label": "Evaluation Engine",
+      "sublabel": "Conformance, policy rules, explorer model",
+      "pos": [340, 200],
+      "size": [230, 72],
+      "sources": [
+        { "path": "packages/engine/src/evaluate.ts", "line": 400, "end_line": 425 },
+        { "path": "packages/engine/src/conformance.ts", "line": 73, "end_line": 86 },
+        { "path": "packages/engine/src/policy.ts", "line": 96, "end_line": 115 }
+      ],
+      "fields": {
+        "description": "Single deterministic evaluation engine shared by the CLI and Web UI.",
+        "constraint": "Zero runtime dependencies and zero node:* imports in the main entry."
+      }
+    },
+    {
+      "id": "archify-delta",
+      "type": "external",
+      "tag": "VENDOR",
+      "icon": "github",
+      "label": "Archify Delta",
+      "sublabel": "Pinned v3.0.1 structural comparator",
+      "pos": [650, 120],
+      "size": [210, 68],
+      "sources": [
+        { "path": "packages/engine/vendor/archify/architecture-delta.mjs", "line": 260, "end_line": 278 }
+      ],
+      "fields": {
+        "description": "Vendored Archify v3.0.1 (MIT) JSON-IR structural comparator."
+      }
+    },
+    {
+      "id": "source-verifier",
+      "type": "security",
+      "tag": "NODE",
+      "icon": "node-js",
+      "label": "Source Verifier",
+      "sublabel": "Repo-relative path & git line-range checks",
+      "pos": [650, 280],
+      "size": [210, 68],
+      "sources": [
+        { "path": "packages/engine/src/node/verify-sources.ts", "line": 224, "end_line": 248 }
+      ],
+      "fields": {
+        "description": "Node-only verifier checking source citations against disk or pinned git revisions.",
+        "constraint": "Only invoked by Node CLI or local dev server; forbidden from browser UI imports."
+      }
+    }
+  ],
+  "connections": [
+    { "id": "web-to-engine", "from": "web-ui", "to": "engine-core", "label": "evaluates via" },
+    { "id": "cli-to-engine", "from": "cli", "to": "engine-core", "label": "evaluates via" },
+    { "id": "cli-to-verifier", "from": "cli", "to": "source-verifier", "label": "verifies citations" },
+    { "id": "engine-to-archify", "from": "engine-core", "to": "archify-delta", "label": "compares IR" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Browser-safe Core", "wraps": ["web-ui", "engine-core", "archify-delta"] },
+    { "kind": "region", "label": "Node Runtime", "wraps": ["cli", "source-verifier"] }
+  ],
+  "perspectives": [
+    { "id": "overall", "label": "Overall System", "elements": ["web-ui", "cli", "engine-core", "archify-delta", "source-verifier", "report-exporter", "shadow-cache"] },
+    { "id": "browser-safe", "label": "Browser-safe Boundary", "elements": ["web-ui", "engine-core", "archify-delta"] },
+    { "id": "node-runtime", "label": "Node & Evidence Boundary", "elements": ["cli", "engine-core", "source-verifier", "report-exporter"] }
+  ],
+  "innerMaps": {
+    "engine-core": {
+      "children": [
+        {
+          "id": "evaluate",
+          "label": "Evaluator",
+          "sublabel": "Orchestrates delta, policy, and findings",
+          "pos": [40, 120],
+          "size": [200, 62],
+          "sources": [{ "path": "packages/engine/src/evaluate.ts", "line": 400, "end_line": 425 }],
+          "fields": { "description": "Produces EvaluationReport and canonicalDigest for CLI and UI." }
+        },
+        {
+          "id": "conformance",
+          "label": "Conformance",
+          "sublabel": "Matched / unmet / unplanned classification",
+          "pos": [300, 40],
+          "size": [200, 62],
+          "sources": [{ "path": "packages/engine/src/conformance.ts", "line": 73, "end_line": 86 }]
+        },
+        {
+          "id": "policy",
+          "label": "Policy Rules",
+          "sublabel": "Deterministic forbid & citation rules",
+          "pos": [300, 130],
+          "size": [200, 62],
+          "sources": [{ "path": "packages/engine/src/policy.ts", "line": 96, "end_line": 115 }]
+        },
+        {
+          "id": "explorer-model",
+          "label": "Explorer Model",
+          "sublabel": "Graph projection, reach, routes, labels",
+          "pos": [40, 230],
+          "size": [200, 62],
+          "sources": [{ "path": "packages/engine/src/explorer-model.ts", "line": 286, "end_line": 315 }]
+        },
+        {
+          "id": "canonical",
+          "label": "Canonical SHA-256",
+          "sublabel": "Browser-safe deterministic digest",
+          "pos": [300, 230],
+          "size": [200, 62],
+          "sources": [{ "path": "packages/engine/src/canonical.ts", "line": 1, "end_line": 30 }]
+        }
+      ],
+      "edges": [
+        { "id": "eval-to-conf", "from": "evaluate", "to": "conformance", "label": "checks" },
+        { "id": "eval-to-pol", "from": "evaluate", "to": "policy", "label": "enforces" },
+        { "id": "eval-to-canon", "from": "evaluate", "to": "canonical", "label": "digests" }
+      ],
+      "external": [
+        { "id": "ext-web-exp", "from": "web-ui", "to": "explorer-model", "label": "renders" },
+        { "id": "ext-cli-eval", "from": "cli", "to": "evaluate", "label": "invokes" },
+        { "id": "ext-eval-archify", "from": "evaluate", "to": "archify-delta", "label": "compares IR" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Order Service — Current Baseline",
+    "subtitle": "Layered TypeScript service prior to adding Audit Reporting"
+  },
+  "components": [
+    {
+      "id": "api",
+      "type": "frontend",
+      "tag": "API",
+      "icon": "node-js",
+      "label": "Orders API",
+      "sublabel": "HTTP controller boundary",
+      "pos": [40, 180],
+      "size": [200, 66],
+      "sources": [{ "path": "src/api/orders-controller.ts", "line": 1, "end_line": 15 }]
+    },
+    {
+      "id": "application",
+      "type": "backend",
+      "tag": "APP",
+      "icon": "typescript",
+      "label": "Order Application",
+      "sublabel": "Use-case orchestration",
+      "pos": [320, 100],
+      "size": [210, 66],
+      "sources": [{ "path": "src/application/order-service.ts", "line": 1, "end_line": 20 }]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "tag": "DOM",
+      "icon": "typescript",
+      "label": "Order Domain",
+      "sublabel": "Pure business types & invariants",
+      "pos": [610, 180],
+      "size": [200, 66],
+      "sources": [{ "path": "src/domain/order.ts", "line": 1, "end_line": 20 }]
+    },
+    {
+      "id": "infrastructure",
+      "type": "database",
+      "tag": "INFRA",
+      "icon": "postgresql",
+      "label": "Order Repository",
+      "sublabel": "Persistence adapter",
+      "pos": [320, 320],
+      "size": [210, 66],
+      "sources": [{ "path": "src/infrastructure/order-repository.ts", "line": 1, "end_line": 20 }]
+    }
+  ],
+  "connections": [
+    { "id": "api-to-application", "from": "api", "to": "application", "label": "invokes service" },
+    { "id": "application-to-domain", "from": "application", "to": "domain", "label": "creates orders" },
+    { "id": "application-to-infrastructure", "from": "application", "to": "infrastructure", "label": "persists via" },
+    { "id": "infrastructure-to-domain", "from": "infrastructure", "to": "domain", "label": "stores domain type" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Core Logic", "wraps": ["application", "domain"] },
+    { "kind": "region", "label": "Edge & Adapters", "wraps": ["api", "infrastructure"] }
+  ]
+}

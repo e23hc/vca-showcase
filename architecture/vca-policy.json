@@ -1,0 +1,50 @@
+[
+  {
+    "id": "no-web-to-engine-node",
+    "kind": "forbid-connection",
+    "description": "Browser workbench must never import Node-only source verifier (@vca/engine/node).",
+    "severity": "error",
+    "from": { "id": "web-ui" },
+    "to": { "id": "engine-node" }
+  },
+  {
+    "id": "no-web-to-extractor",
+    "kind": "forbid-connection",
+    "description": "Browser workbench must never import Node-only TypeScript extractor (@vca/extractor-ts).",
+    "severity": "error",
+    "from": { "id": "web-ui" },
+    "to": { "id": "extractor-ts" }
+  },
+  {
+    "id": "no-web-to-cli",
+    "kind": "forbid-connection",
+    "description": "Browser workbench must never import CLI runner (@vca/cli).",
+    "severity": "error",
+    "from": { "id": "web-ui" },
+    "to": { "id": "cli" }
+  },
+  {
+    "id": "no-engine-core-to-node",
+    "kind": "forbid-connection",
+    "description": "Pure @vca/engine core must not import Node-only engine/node helpers.",
+    "severity": "error",
+    "from": { "id": "engine-core" },
+    "to": { "id": "engine-node" }
+  },
+  {
+    "id": "no-engine-core-to-outer-layers",
+    "kind": "forbid-connection",
+    "description": "Pure @vca/engine core must remain dependency-free of CLI, extractor, and Web UI.",
+    "severity": "error",
+    "from": { "id": "engine-core" },
+    "to": { "ids": ["cli", "extractor-ts", "web-ui"] }
+  },
+  {
+    "id": "no-extractor-to-cli-or-web",
+    "kind": "forbid-connection",
+    "description": "Static extractor must not depend on CLI or Web UI layers.",
+    "severity": "error",
+    "from": { "id": "extractor-ts" },
+    "to": { "ids": ["cli", "web-ui"] }
+  }
+]

@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Visual Change Assurance — Live Extracted Architecture",
+    "subtitle": "Automatically extracted by @vca/extractor-ts from VCA workspace packages and apps",
+    "extraction": {
+      "tool": "@vca/extractor-ts",
+      "method": "typescript-compiler-api",
+      "status": "complete",
+      "analyzedFiles": 28,
+      "mappedFiles": 28,
+      "unmappedFiles": [],
+      "unresolvedImports": [],
+      "diagnostics": [],
+      "limitations": [
+        "Static TypeScript AST import/export resolution only; does not observe runtime calls, dynamic dispatch, reflection, or communication protocols.",
+        "External npm and node:* packages are excluded unless mapped explicitly."
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "vca CLI",
+      "sublabel": "Node CLI runner (0 / 1 / 2 exit codes)",
+      "tag": "CLI",
+      "icon": "node-js",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "fields": {
+        "description": "Command-line entrypoint invoking @vca/engine and @vca/extractor-ts."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/cli/src/bin.ts",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 1,
+          "end_line": 635
+        }
+      ]
+    },
+    {
+      "id": "engine-core",
+      "type": "backend",
+      "label": "Evaluation Engine",
+      "sublabel": "Pure isomorphic core (zero deps)",
+      "tag": "CORE",
+      "icon": "typescript",
+      "pos": [
+        340,
+        120
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "fields": {
+        "description": "Single deterministic evaluation and explorer model shared by CLI and Web UI.",
+        "constraint": "Zero runtime dependencies and zero node:* imports."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/engine/src/canonical.ts",
+          "line": 1,
+          "end_line": 163
+        },
+        {
+          "path": "packages/engine/src/conformance.ts",
+          "line": 1,
+          "end_line": 367
+        },
+        {
+          "path": "packages/engine/src/contract-guards.ts",
+          "line": 1,
+          "end_line": 94
+        },
+        {
+          "path": "packages/engine/src/delta-contract.ts",
+          "line": 1,
+          "end_line": 175
+        },
+        {
+          "path": "packages/engine/src/evaluate.ts",
+          "line": 1,
+          "end_line": 574
+        },
+        {
+          "path": "packages/engine/src/explorer-model.ts",
+          "line": 1,
+          "end_line": 979
+        },
+        {
+          "path": "packages/engine/src/format.ts",
+          "line": 1,
+          "end_line": 238
+        },
+        {
+          "path": "packages/engine/src/index.ts",
+          "line": 1,
+          "end_line": 27
+        },
+        {
+          "path": "packages/engine/src/policy.ts",
+          "line": 1,
+          "end_line": 205
+        },
+        {
+          "path": "packages/engine/src/types.ts",
+          "line": 1,
+          "end_line": 290
+        }
+      ]
+    },
+    {
+      "id": "engine-node",
+      "type": "security",
+      "label": "Source Evidence Verifier",
+      "sublabel": "Repo path & git revision line-range checks",
+      "tag": "NODE",
+      "icon": "node-js",
+      "pos": [
+        640,
+        280
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "fields": {
+        "description": "Node-only source verifier for citations on disk or pinned git commits."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/engine/src/node/index.ts",
+          "line": 1,
+          "end_line": 5
+        },
+        {
+          "path": "packages/engine/src/node/verify-sources.ts",
+          "line": 1,
+          "end_line": 289
+        }
+      ]
+    },
+    {
+      "id": "extractor-ts",
+      "type": "backend",
+      "label": "TS Static Extractor",
+      "sublabel": "Compiler-API dependency extraction",
+      "tag": "EXT",
+      "icon": "typescript",
+      "pos": [
+        340,
+        280
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "fields": {
+        "description": "Node-only static architecture extractor using the TypeScript Compiler API."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/extractor-ts/src/config.ts",
+          "line": 1,
+          "end_line": 395
+        },
+        {
+          "path": "packages/extractor-ts/src/extract.ts",
+          "line": 1,
+          "end_line": 859
+        },
+        {
+          "path": "packages/extractor-ts/src/git-host.ts",
+          "line": 1,
+          "end_line": 276
+        },
+        {
+          "path": "packages/extractor-ts/src/index.ts",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "web-ui",
+      "type": "frontend",
+      "label": "Interactive Workbench",
+      "sublabel": "React 19 SVG Explorer + Evidence Inspector",
+      "tag": "WEB",
+      "icon": "react",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        220,
+        68
+      ],
+      "fields": {
+        "description": "Browser-safe React + Tailwind inspection workbench.",
+        "constraint": "Must never import @vca/engine/node, @vca/extractor-ts, or @vca/cli."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "line": 1,
+          "end_line": 452
+        },
+        {
+          "path": "apps/web/src/components/CustomLoaderModal.tsx",
+          "line": 1,
+          "end_line": 377
+        },
+        {
+          "path": "apps/web/src/components/EvidenceInspector.tsx",
+          "line": 1,
+          "end_line": 943
+        },
+        {
+          "path": "apps/web/src/components/ExplorerCanvas.tsx",
+          "line": 1,
+          "end_line": 1128
+        },
+        {
+          "path": "apps/web/src/components/FindingsPanel.tsx",
+          "line": 1,
+          "end_line": 228
+        },
+        {
+          "path": "apps/web/src/components/SummaryBar.tsx",
+          "line": 1,
+          "end_line": 421
+        },
+        {
+          "path": "apps/web/src/components/TypeGlyph.tsx",
+          "line": 1,
+          "end_line": 114
+        },
+        {
+          "path": "apps/web/src/components/brand-marks.ts",
+          "line": 1,
+          "end_line": 69
+        },
+        {
+          "path": "apps/web/src/main.tsx",
+          "line": 1,
+          "end_line": 15
+        },
+        {
+          "path": "apps/web/src/scenarios/builtin.ts",
+          "line": 1,
+          "end_line": 106
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "cli-to-engine-core",
+      "from": "cli",
+      "to": "engine-core",
+      "label": "static import (value + type)",
+      "dependencyKind": "mixed",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 9,
+          "end_line": 16
+        },
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 17,
+          "end_line": 21
+        }
+      ]
+    },
+    {
+      "id": "cli-to-engine-node",
+      "from": "cli",
+      "to": "engine-node",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 22,
+          "end_line": 22
+        }
+      ]
+    },
+    {
+      "id": "cli-to-extractor-ts",
+      "from": "cli",
+      "to": "extractor-ts",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 23,
+          "end_line": 28
+        }
+      ]
+    },
+    {
+      "id": "engine-node-to-engine-core",
+      "from": "engine-node",
+      "to": "engine-core",
+      "label": "static import (type-only)",
+      "dependencyKind": "type-only",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/engine/src/node/verify-sources.ts",
+          "line": 9,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "extractor-ts-to-engine-core",
+      "from": "extractor-ts",
+      "to": "engine-core",
+      "label": "static import (type-only)",
+      "dependencyKind": "type-only",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "packages/extractor-ts/src/config.ts",
+          "line": 4,
+          "end_line": 4
+        },
+        {
+          "path": "packages/extractor-ts/src/extract.ts",
+          "line": 5,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "web-ui-to-engine-core",
+      "from": "web-ui",
+      "to": "engine-core",
+      "label": "static import (value + type)",
+      "dependencyKind": "mixed",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "apps/web/src/App.tsx",
+          "line": 5,
+          "end_line": 12
+        },
+        {
+          "path": "apps/web/src/App.tsx",
+          "line": 13,
+          "end_line": 24
+        },
+        {
+          "path": "apps/web/src/components/CustomLoaderModal.tsx",
+          "line": 5,
+          "end_line": 9
+        },
+        {
+          "path": "apps/web/src/components/EvidenceInspector.tsx",
+          "line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "apps/web/src/components/EvidenceInspector.tsx",
+          "line": 6,
+          "end_line": 19
+        },
+        {
+          "path": "apps/web/src/components/ExplorerCanvas.tsx",
+          "line": 13,
+          "end_line": 23
+        },
+        {
+          "path": "apps/web/src/components/ExplorerCanvas.tsx",
+          "line": 24,
+          "end_line": 33
+        },
+        {
+          "path": "apps/web/src/components/FindingsPanel.tsx",
+          "line": 4,
+          "end_line": 4
+        },
+        {
+          "path": "apps/web/src/components/SummaryBar.tsx",
+          "line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "apps/web/src/components/SummaryBar.tsx",
+          "line": 6,
+          "end_line": 6
+        },
+        {
+          "path": "apps/web/src/components/TypeGlyph.tsx",
+          "line": 5,
+          "end_line": 5
+        },
+        {
+          "path": "apps/web/src/scenarios/builtin.ts",
+          "line": 6,
+          "end_line": 12
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser-safe Core",
+      "wraps": [
+        "web-ui",
+        "engine-core"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Node Runtime",
+      "wraps": [
+        "cli",
+        "extractor-ts",
+        "engine-node"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "overall",
+      "label": "Full System",
+      "elements": [
+        "web-ui",
+        "cli",
+        "extractor-ts",
+        "engine-core",
+        "engine-node"
+      ]
+    },
+    {
+      "id": "browser-safe",
+      "label": "Browser-safe Boundary",
+      "elements": [
+        "web-ui",
+        "engine-core"
+      ]
+    },
+    {
+      "id": "node-runtime",
+      "label": "Node Extraction & CLI Pipeline",
+      "elements": [
+        "cli",
+        "extractor-ts",
+        "engine-core",
+        "engine-node"
+      ]
+    }
+  ]
+}

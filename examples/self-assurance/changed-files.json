@@ -1,0 +1,5 @@
+[
+  "packages/cli/src/run.ts",
+  "packages/engine/src/evaluate.ts",
+  "scripts/quick-hack.mjs"
+]

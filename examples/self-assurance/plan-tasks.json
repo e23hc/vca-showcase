@@ -1,0 +1,6 @@
+[
+  {
+    "title": "Add deterministic Text/Markdown report exporter",
+    "componentIds": ["cli", "report-exporter"]
+  }
+]
