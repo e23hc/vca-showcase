@@ -1,0 +1,83 @@
+/* Stylesheet entry adapted from prior personal architecture-workbench globals (Apache-2.0, see NOTICE.md). */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --text-*: initial;
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --font-sans: var(--sv-font-sans);
+  --font-mono: var(--sv-font-mono);
+
+  /* Surfaces and lines */
+  --color-app: var(--sv-bg);
+  --color-surface: var(--sv-surface);
+  --color-sunken: var(--sv-surface-sunken);
+  --color-hover: var(--sv-surface-hover);
+  --color-pressed: var(--sv-surface-pressed);
+  --color-inverse: var(--sv-surface-inverse);
+  --color-inverse-hover: var(--sv-surface-inverse-hover);
+  --color-line: var(--sv-border);
+  --color-line-strong: var(--sv-border-strong);
+  --color-control: var(--sv-border-control);
+  --color-focus: var(--sv-focus);
+  --color-selection: var(--sv-selection);
+
+  /* Text */
+  --color-ink: var(--sv-text);
+  --color-ink-2: var(--sv-text-2);
+  --color-ink-muted: var(--sv-text-muted);
+  --color-ink-inverse: var(--sv-text-inverse);
+  --color-ink-disabled: var(--sv-text-disabled);
+
+  /* Status families */
+  --color-pass: var(--sv-pass-fg);       --color-pass-tint: var(--sv-pass-bg);       --color-pass-line: var(--sv-pass-border);
+  --color-fail: var(--sv-fail-fg);       --color-fail-tint: var(--sv-fail-bg);       --color-fail-line: var(--sv-fail-border);
+  --color-unknown: var(--sv-unknown-fg); --color-unknown-tint: var(--sv-unknown-bg); --color-unknown-line: var(--sv-unknown-border);
+  --color-stale: var(--sv-stale-fg);     --color-stale-tint: var(--sv-stale-bg);     --color-stale-line: var(--sv-stale-border);
+  --color-info: var(--sv-info-fg);       --color-info-tint: var(--sv-info-bg);       --color-info-line: var(--sv-info-border);
+  --color-neutral: var(--sv-neutral-fg); --color-neutral-tint: var(--sv-neutral-bg); --color-neutral-line: var(--sv-neutral-border);
+  --color-blocked: var(--sv-blocked-bg); --color-on-blocked: var(--sv-blocked-fg);
+
+  /* Type scale */
+  --text-caption: var(--sv-text-caption);   --text-caption--line-height: var(--sv-text-caption-lh);
+  --text-small: var(--sv-text-small);       --text-small--line-height: var(--sv-text-small-lh);
+  --text-body: var(--sv-text-body);         --text-body--line-height: var(--sv-text-body-lh);
+  --text-prose: var(--sv-text-prose);       --text-prose--line-height: var(--sv-text-prose-lh);
+  --text-title: var(--sv-text-title);       --text-title--line-height: var(--sv-text-title-lh);
+  --text-heading: var(--sv-text-heading);   --text-heading--line-height: var(--sv-text-heading-lh);
+  --text-figure: var(--sv-text-figure);     --text-figure--line-height: var(--sv-text-figure-lh);
+  --text-display: var(--sv-text-display);   --text-display--line-height: var(--sv-text-display-lh);
+
+  --radius-sm: var(--sv-radius-sm);
+  --radius-md: var(--sv-radius-md);
+  --shadow-overlay: var(--sv-shadow-overlay);
+  --ease-out: var(--sv-ease-out);
+}
+
+@layer base {
+  html {
+    background: var(--sv-bg);
+    color: var(--sv-text);
+    font-family: var(--sv-font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1;
+  }
+  body {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--sv-text-body);
+    line-height: var(--sv-text-body-lh);
+  }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible {
+    outline: var(--sv-c-focus-width) solid var(--sv-focus);
+    outline-offset: var(--sv-c-focus-offset);
+  }
+}

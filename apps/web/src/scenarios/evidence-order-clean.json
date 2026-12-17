@@ -1,0 +1,438 @@
+{
+  "checks": [
+    {
+      "connectionId": "api-to-application",
+      "path": "src/api/orders-controller.ts",
+      "line": 1,
+      "endLine": 1,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { OrderService } from '../application/order-service.js';",
+          "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';"
+        ]
+      }
+    },
+    {
+      "connectionId": "api-to-reporting",
+      "path": "src/api/orders-controller.ts",
+      "line": 2,
+      "endLine": 2,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { OrderService } from '../application/order-service.js';",
+          "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';",
+          ""
+        ]
+      }
+    },
+    {
+      "connectionId": "application-to-domain",
+      "path": "src/application/order-service.ts",
+      "line": 1,
+      "endLine": 1,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { createOrder, type Order } from '../domain/order.js';",
+          "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';"
+        ]
+      }
+    },
+    {
+      "connectionId": "application-to-infrastructure",
+      "path": "src/application/order-service.ts",
+      "line": 2,
+      "endLine": 2,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { createOrder, type Order } from '../domain/order.js';",
+          "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';",
+          ""
+        ]
+      }
+    },
+    {
+      "connectionId": "infrastructure-to-domain",
+      "path": "src/infrastructure/order-repository.ts",
+      "line": 1,
+      "endLine": 1,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import type { Order } from '../domain/order.js';",
+          ""
+        ]
+      }
+    },
+    {
+      "connectionId": "reporting-to-domain",
+      "path": "src/reporting/audit-summary.ts",
+      "line": 1,
+      "endLine": 1,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import type { Order } from '../domain/order.js';",
+          ""
+        ]
+      }
+    },
+    {
+      "componentId": "api",
+      "path": "src/api/orders-controller.ts",
+      "line": 1,
+      "endLine": 11,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { OrderService } from '../application/order-service.js';",
+          "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';",
+          "",
+          "export class OrdersController {",
+          "  constructor(private readonly service: OrderService) {}",
+          "",
+          "  handleCreate(id: string, customerId: string, totalCents: number): AuditSummary {",
+          "    this.service.placeOrder(id, customerId, totalCents);",
+          "    return buildAuditSummary(this.service.listOrders());",
+          "  }",
+          "}"
+        ]
+      }
+    },
+    {
+      "componentId": "application",
+      "path": "src/application/order-service.ts",
+      "line": 1,
+      "endLine": 16,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import { createOrder, type Order } from '../domain/order.js';",
+          "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';",
+          "",
+          "export class OrderService {",
+          "  constructor(private readonly repository: InMemoryOrderRepository) {}",
+          "",
+          "  placeOrder(id: string, customerId: string, totalCents: number): Order {",
+          "    const order = createOrder(id, customerId, totalCents);",
+          "    this.repository.save(order);",
+          "    return order;",
+          "  }",
+          ""
+        ]
+      }
+    },
+    {
+      "componentId": "domain",
+      "path": "src/domain/order.ts",
+      "line": 1,
+      "endLine": 12,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "export interface Order {",
+          "  readonly id: string;",
+          "  readonly customerId: string;",
+          "  readonly totalCents: number;",
+          "}",
+          "",
+          "export function createOrder(id: string, customerId: string, totalCents: number): Order {",
+          "  if (totalCents < 0) {",
+          "    throw new RangeError('Order total must be non-negative');",
+          "  }",
+          "  return { id, customerId, totalCents };",
+          "}"
+        ]
+      }
+    },
+    {
+      "componentId": "infrastructure",
+      "path": "src/infrastructure/order-repository.ts",
+      "line": 1,
+      "endLine": 17,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import type { Order } from '../domain/order.js';",
+          "",
+          "export class InMemoryOrderRepository {",
+          "  private readonly records = new Map<string, Order>();",
+          "",
+          "  save(order: Order): void {",
+          "    this.records.set(order.id, order);",
+          "  }",
+          "",
+          "  findById(id: string): Order | undefined {",
+          "    return this.records.get(id);",
+          "  }"
+        ]
+      }
+    },
+    {
+      "componentId": "reporting",
+      "path": "src/reporting/audit-summary.ts",
+      "line": 1,
+      "endLine": 11,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "import type { Order } from '../domain/order.js';",
+          "",
+          "export interface AuditSummary {",
+          "  readonly count: number;",
+          "  readonly totalCents: number;",
+          "}",
+          "",
+          "export function buildAuditSummary(orders: readonly Order[]): AuditSummary {",
+          "  const totalCents = orders.reduce((sum, order) => sum + order.totalCents, 0);",
+          "  return { count: orders.length, totalCents };",
+          "}"
+        ]
+      }
+    }
+  ],
+  "byComponent": {
+    "api": [
+      {
+        "componentId": "api",
+        "path": "src/api/orders-controller.ts",
+        "line": 1,
+        "endLine": 11,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { OrderService } from '../application/order-service.js';",
+            "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';",
+            "",
+            "export class OrdersController {",
+            "  constructor(private readonly service: OrderService) {}",
+            "",
+            "  handleCreate(id: string, customerId: string, totalCents: number): AuditSummary {",
+            "    this.service.placeOrder(id, customerId, totalCents);",
+            "    return buildAuditSummary(this.service.listOrders());",
+            "  }",
+            "}"
+          ]
+        }
+      }
+    ],
+    "application": [
+      {
+        "componentId": "application",
+        "path": "src/application/order-service.ts",
+        "line": 1,
+        "endLine": 16,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { createOrder, type Order } from '../domain/order.js';",
+            "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';",
+            "",
+            "export class OrderService {",
+            "  constructor(private readonly repository: InMemoryOrderRepository) {}",
+            "",
+            "  placeOrder(id: string, customerId: string, totalCents: number): Order {",
+            "    const order = createOrder(id, customerId, totalCents);",
+            "    this.repository.save(order);",
+            "    return order;",
+            "  }",
+            ""
+          ]
+        }
+      }
+    ],
+    "domain": [
+      {
+        "componentId": "domain",
+        "path": "src/domain/order.ts",
+        "line": 1,
+        "endLine": 12,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "export interface Order {",
+            "  readonly id: string;",
+            "  readonly customerId: string;",
+            "  readonly totalCents: number;",
+            "}",
+            "",
+            "export function createOrder(id: string, customerId: string, totalCents: number): Order {",
+            "  if (totalCents < 0) {",
+            "    throw new RangeError('Order total must be non-negative');",
+            "  }",
+            "  return { id, customerId, totalCents };",
+            "}"
+          ]
+        }
+      }
+    ],
+    "infrastructure": [
+      {
+        "componentId": "infrastructure",
+        "path": "src/infrastructure/order-repository.ts",
+        "line": 1,
+        "endLine": 17,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import type { Order } from '../domain/order.js';",
+            "",
+            "export class InMemoryOrderRepository {",
+            "  private readonly records = new Map<string, Order>();",
+            "",
+            "  save(order: Order): void {",
+            "    this.records.set(order.id, order);",
+            "  }",
+            "",
+            "  findById(id: string): Order | undefined {",
+            "    return this.records.get(id);",
+            "  }"
+          ]
+        }
+      }
+    ],
+    "reporting": [
+      {
+        "componentId": "reporting",
+        "path": "src/reporting/audit-summary.ts",
+        "line": 1,
+        "endLine": 11,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import type { Order } from '../domain/order.js';",
+            "",
+            "export interface AuditSummary {",
+            "  readonly count: number;",
+            "  readonly totalCents: number;",
+            "}",
+            "",
+            "export function buildAuditSummary(orders: readonly Order[]): AuditSummary {",
+            "  const totalCents = orders.reduce((sum, order) => sum + order.totalCents, 0);",
+            "  return { count: orders.length, totalCents };",
+            "}"
+          ]
+        }
+      }
+    ]
+  },
+  "byConnection": {
+    "api-to-application": [
+      {
+        "connectionId": "api-to-application",
+        "path": "src/api/orders-controller.ts",
+        "line": 1,
+        "endLine": 1,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { OrderService } from '../application/order-service.js';",
+            "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';"
+          ]
+        }
+      }
+    ],
+    "api-to-reporting": [
+      {
+        "connectionId": "api-to-reporting",
+        "path": "src/api/orders-controller.ts",
+        "line": 2,
+        "endLine": 2,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { OrderService } from '../application/order-service.js';",
+            "import { buildAuditSummary, type AuditSummary } from '../reporting/audit-summary.js';",
+            ""
+          ]
+        }
+      }
+    ],
+    "application-to-domain": [
+      {
+        "connectionId": "application-to-domain",
+        "path": "src/application/order-service.ts",
+        "line": 1,
+        "endLine": 1,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { createOrder, type Order } from '../domain/order.js';",
+            "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';"
+          ]
+        }
+      }
+    ],
+    "application-to-infrastructure": [
+      {
+        "connectionId": "application-to-infrastructure",
+        "path": "src/application/order-service.ts",
+        "line": 2,
+        "endLine": 2,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import { createOrder, type Order } from '../domain/order.js';",
+            "import { InMemoryOrderRepository } from '../infrastructure/order-repository.js';",
+            ""
+          ]
+        }
+      }
+    ],
+    "infrastructure-to-domain": [
+      {
+        "connectionId": "infrastructure-to-domain",
+        "path": "src/infrastructure/order-repository.ts",
+        "line": 1,
+        "endLine": 1,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import type { Order } from '../domain/order.js';",
+            ""
+          ]
+        }
+      }
+    ],
+    "reporting-to-domain": [
+      {
+        "connectionId": "reporting-to-domain",
+        "path": "src/reporting/audit-summary.ts",
+        "line": 1,
+        "endLine": 1,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "import type { Order } from '../domain/order.js';",
+            ""
+          ]
+        }
+      }
+    ]
+  }
+}

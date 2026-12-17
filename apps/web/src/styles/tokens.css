@@ -1,0 +1,230 @@
+/* Design tokens adapted from prior personal architecture-workbench tokens (Apache-2.0, see NOTICE.md). */
+/*
+ * Paper / graphite design tokens (v1).
+ * Canonical workbench token definitions for @vca/web.
+ * Three layers: primitives (--sv-p-*), semantic (--sv-*), component (--sv-c-*).
+ * Components and Tailwind utilities use semantic or component tokens only, never primitives.
+ * Rule: colour means state. The only chromatic tokens are the status families.
+ */
+
+:root {
+  /* ---------- 1. Primitives: warm paper / graphite neutrals ---------- */
+  --sv-p-paper-0: #fcfbf8;
+  --sv-p-paper-50: #f5f4ef;
+  --sv-p-paper-100: #ecebe4;
+  --sv-p-paper-200: #dddbd2;
+  --sv-p-paper-300: #c4c1b5;
+  --sv-p-graphite-400: #827f75;
+  --sv-p-graphite-500: #77746a;
+  --sv-p-graphite-600: #5e5b52;
+  --sv-p-graphite-650: #a29f94;
+  --sv-p-graphite-700: #45433c;
+  --sv-p-graphite-750: #c9c6bb;
+  --sv-p-graphite-775: #4a4840;
+  --sv-p-graphite-800: #34332d;
+  --sv-p-graphite-850: #23231f;
+  --sv-p-graphite-900: #1c1b18;
+  --sv-p-graphite-925: #1b1b18;
+  --sv-p-graphite-950: #131311;
+  --sv-p-graphite-975: #0e0e0c;
+  --sv-p-bone: #eceae2;
+  --sv-p-white: #ffffff;
+
+  /* ---------- 1b. Primitives: status hues (light-theme values) ---------- */
+  --sv-p-green-700: #1d6b3b;
+  --sv-p-green-100: #e5f0e6;
+  --sv-p-green-300: #9cc5a5;
+  --sv-p-red-700: #b3261e;
+  --sv-p-red-100: #f8e6e3;
+  --sv-p-red-300: #e3a69e;
+  --sv-p-ochre-700: #7d5a00;
+  --sv-p-ochre-100: #f6edd2;
+  --sv-p-ochre-300: #d9bf73;
+  --sv-p-rust-700: #a0420e;
+  --sv-p-rust-100: #f7e5d8;
+  --sv-p-rust-300: #e0ab86;
+  --sv-p-blue-700: #1f5aa6;
+  --sv-p-blue-100: #e4ecf6;
+  --sv-p-blue-300: #a3bee0;
+
+  /* ---------- 1c. Primitives: status hues (dark-theme values) ---------- */
+  --sv-p-green-300d: #6cc489;
+  --sv-p-green-900d: #17271c;
+  --sv-p-green-700d: #2f5a3b;
+  --sv-p-red-300d: #f2806f;
+  --sv-p-red-900d: #2e1815;
+  --sv-p-red-700d: #6a2f27;
+  --sv-p-ochre-300d: #e2b84a;
+  --sv-p-ochre-900d: #2a2310;
+  --sv-p-ochre-700d: #5e4d1c;
+  --sv-p-rust-300d: #f0955a;
+  --sv-p-rust-900d: #2c1c12;
+  --sv-p-rust-700d: #6a3c1e;
+  --sv-p-blue-300d: #7db0f0;
+  --sv-p-blue-900d: #15202e;
+  --sv-p-blue-700d: #2e4a6e;
+
+  /* ---------- 1d. Primitives: type, space, radius, motion ---------- */
+  --sv-p-font-sans: "IBM Plex Sans", "IBM Plex Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --sv-p-font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  /* ---------- 2. Semantic: surfaces and text (light) ---------- */
+  color-scheme: light;
+  --sv-bg: var(--sv-p-paper-50);               /* app background */
+  --sv-surface: var(--sv-p-paper-0);           /* panels, table body, cards */
+  --sv-surface-sunken: var(--sv-p-paper-100);  /* table header, code, hover fill */
+  --sv-surface-hover: var(--sv-p-paper-100);
+  --sv-surface-pressed: var(--sv-p-paper-200);
+  --sv-surface-inverse: var(--sv-p-graphite-900); /* primary button, selected segment */
+  --sv-surface-inverse-hover: var(--sv-p-graphite-700);
+  --sv-border: var(--sv-p-paper-200);          /* hairline structure, 1px */
+  --sv-border-strong: var(--sv-p-paper-300);   /* panel outline on bg, dividers that must read */
+  --sv-border-control: var(--sv-p-graphite-400); /* inputs, checkbox, secondary button: >=3:1 */
+  --sv-text: var(--sv-p-graphite-900);         /* 16.64:1 on surface */
+  --sv-text-2: var(--sv-p-graphite-700);       /* 9.57:1 secondary text */
+  --sv-text-muted: var(--sv-p-graphite-600);   /* 6.56:1 labels, metadata */
+  --sv-text-inverse: var(--sv-p-paper-0);      /* on surface-inverse, 16.64:1 */
+  --sv-text-disabled: var(--sv-p-graphite-400);/* disabled control text; exempt from 4.5:1 */
+  --sv-focus: var(--sv-p-graphite-900);        /* focus ring colour, 15.64:1 on bg */
+  --sv-selection: var(--sv-p-paper-300);
+  --sv-overlay-scrim: rgb(19 19 17 / 0.4);
+  --sv-hatch-ink: rgb(28 27 24 / 0.07);
+
+  /* ---------- 2b. Semantic: status families (fg = text and glyph, bg = tint, border) ---------- */
+  --sv-pass-fg: var(--sv-p-green-700);     /* 6.31:1 surface, 5.57:1 on tint */
+  --sv-pass-bg: var(--sv-p-green-100);
+  --sv-pass-border: var(--sv-p-green-300);
+  --sv-fail-fg: var(--sv-p-red-700);       /* 6.32:1 surface, 5.42:1 on tint */
+  --sv-fail-bg: var(--sv-p-red-100);
+  --sv-fail-border: var(--sv-p-red-300);
+  --sv-unknown-fg: var(--sv-p-ochre-700);  /* 6.09:1 surface, 5.39:1 on tint */
+  --sv-unknown-bg: var(--sv-p-ochre-100);
+  --sv-unknown-border: var(--sv-p-ochre-300);
+  --sv-stale-fg: var(--sv-p-rust-700);     /* 6.19:1 surface, 5.23:1 on tint */
+  --sv-stale-bg: var(--sv-p-rust-100);
+  --sv-stale-border: var(--sv-p-rust-300);
+  --sv-info-fg: var(--sv-p-blue-700);      /* running, live, connected. 6.61:1 surface, 5.74:1 tint */
+  --sv-info-bg: var(--sv-p-blue-100);
+  --sv-info-border: var(--sv-p-blue-300);
+  --sv-neutral-fg: var(--sv-p-graphite-600); /* skipped, cancelled, historic. 5.68:1 on tint */
+  --sv-neutral-bg: var(--sv-p-paper-100);
+  --sv-neutral-border: var(--sv-p-paper-300);
+  --sv-blocked-fg: var(--sv-p-white);      /* solid badge: 6.54:1 white on red */
+  --sv-blocked-bg: var(--sv-p-red-700);
+
+  /* ---------- 2c. Semantic: type ---------- */
+  --sv-font-sans: var(--font-plex-sans, var(--sv-p-font-sans));
+  --sv-font-mono: var(--font-plex-mono, var(--sv-p-font-mono));
+  /* size / line-height pairs. Weights allowed: 400, 500, 600. */
+  --sv-text-caption: 0.75rem;   --sv-text-caption-lh: 1rem;      /* 12/16 labels, badges, metadata */
+  --sv-text-small: 0.8125rem;   --sv-text-small-lh: 1.125rem;    /* 13/18 helper, secondary cell text */
+  --sv-text-body: 0.875rem;     --sv-text-body-lh: 1.25rem;      /* 14/20 UI default, table cells */
+  --sv-text-prose: 1rem;        --sv-text-prose-lh: 1.5rem;      /* 16/24 goal, descriptions, inputs */
+  --sv-text-title: 1rem;        --sv-text-title-lh: 1.375rem;    /* 16/22 600 panel titles */
+  --sv-text-heading: 1.125rem;  --sv-text-heading-lh: 1.5rem;    /* 18/24 600 view and section titles */
+  --sv-text-figure: 1.375rem;   --sv-text-figure-lh: 1.75rem;    /* 22/28 500 tabular readout numbers */
+  --sv-text-display: 1.75rem;   --sv-text-display-lh: 2.125rem;  /* 28/34 600 feature title (22/28 below 768px) */
+  --sv-tracking-display: -0.015em;
+  --sv-tracking-caps: 0.06em;   /* only for uppercase outcome words and table column headers */
+
+  /* ---------- 2d. Semantic: radius, elevation, motion ---------- */
+  --sv-radius-0: 0;
+  --sv-radius-sm: 2px;   /* badge, chip, button, input, checkbox */
+  --sv-radius-md: 4px;   /* panel, matrix cell, toast, popover */
+  --sv-radius-full: 9999px; /* avatar and 8px status dot only */
+  --sv-shadow-overlay: 0 1px 2px rgb(28 27 24 / 0.08), 0 8px 24px rgb(28 27 24 / 0.12);
+  --sv-duration-instant: 0ms;
+  --sv-duration-fast: 120ms;   /* hover, press, colour change */
+  --sv-duration-base: 160ms;   /* disclosure, toast enter */
+  --sv-ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 3. Component tokens ---------- */
+  --sv-c-topbar-h: 48px;
+  --sv-c-rail-w: 240px;
+  --sv-c-control-h: 36px;        /* buttons, selects, inputs at >=1024px */
+  --sv-c-control-h-touch: 44px;  /* every control below 1024px; nav links at all widths */
+  --sv-c-badge-h: 22px;
+  --sv-c-chip-h: 22px;
+  --sv-c-table-row-min-h: 44px;
+  --sv-c-feed-row-h: 72px;       /* default finding list row height */
+  --sv-c-icon-sm: 16px;
+  --sv-c-icon-md: 20px;
+  --sv-c-dot: 8px;
+  --sv-c-focus-width: 2px;
+  --sv-c-focus-offset: 2px;
+  --sv-c-hatch: repeating-linear-gradient(135deg, transparent 0 6px, var(--sv-hatch-ink) 6px 7px);
+  --sv-c-content-max: 1280px;
+  --sv-c-prose-max: 68ch;
+}
+
+/* ---------- Dark theme: follows the OS unless data-theme="light" is set ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sv-bg: var(--sv-p-graphite-950);
+    --sv-surface: var(--sv-p-graphite-925);
+    --sv-surface-sunken: var(--sv-p-graphite-850);
+    --sv-surface-hover: var(--sv-p-graphite-850);
+    --sv-surface-pressed: var(--sv-p-graphite-800);
+    --sv-surface-inverse: var(--sv-p-bone);
+    --sv-surface-inverse-hover: var(--sv-p-graphite-750);
+    --sv-border: var(--sv-p-graphite-800);
+    --sv-border-strong: var(--sv-p-graphite-775);
+    --sv-border-control: var(--sv-p-graphite-500);
+    --sv-text: var(--sv-p-bone);
+    --sv-text-2: var(--sv-p-graphite-750);
+    --sv-text-muted: var(--sv-p-graphite-650);
+    --sv-text-inverse: var(--sv-p-graphite-950);
+    --sv-text-disabled: var(--sv-p-graphite-500);
+    --sv-focus: var(--sv-p-bone);
+    --sv-selection: var(--sv-p-graphite-775);
+    --sv-overlay-scrim: rgb(0 0 0 / 0.6);
+    --sv-hatch-ink: rgb(236 234 226 / 0.07);
+    --sv-pass-fg: var(--sv-p-green-300d);  --sv-pass-bg: var(--sv-p-green-900d);  --sv-pass-border: var(--sv-p-green-700d);
+    --sv-fail-fg: var(--sv-p-red-300d);    --sv-fail-bg: var(--sv-p-red-900d);    --sv-fail-border: var(--sv-p-red-700d);
+    --sv-unknown-fg: var(--sv-p-ochre-300d); --sv-unknown-bg: var(--sv-p-ochre-900d); --sv-unknown-border: var(--sv-p-ochre-700d);
+    --sv-stale-fg: var(--sv-p-rust-300d);  --sv-stale-bg: var(--sv-p-rust-900d);  --sv-stale-border: var(--sv-p-rust-700d);
+    --sv-info-fg: var(--sv-p-blue-300d);   --sv-info-bg: var(--sv-p-blue-900d);   --sv-info-border: var(--sv-p-blue-700d);
+    --sv-neutral-fg: var(--sv-p-graphite-650); --sv-neutral-bg: var(--sv-p-graphite-850); --sv-neutral-border: var(--sv-p-graphite-775);
+    --sv-blocked-fg: var(--sv-p-graphite-950); --sv-blocked-bg: var(--sv-p-red-300d);
+    --sv-shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sv-bg: var(--sv-p-graphite-950);
+  --sv-surface: var(--sv-p-graphite-925);
+  --sv-surface-sunken: var(--sv-p-graphite-850);
+  --sv-surface-hover: var(--sv-p-graphite-850);
+  --sv-surface-pressed: var(--sv-p-graphite-800);
+  --sv-surface-inverse: var(--sv-p-bone);
+  --sv-surface-inverse-hover: var(--sv-p-graphite-750);
+  --sv-border: var(--sv-p-graphite-800);
+  --sv-border-strong: var(--sv-p-graphite-775);
+  --sv-border-control: var(--sv-p-graphite-500);
+  --sv-text: var(--sv-p-bone);
+  --sv-text-2: var(--sv-p-graphite-750);
+  --sv-text-muted: var(--sv-p-graphite-650);
+  --sv-text-inverse: var(--sv-p-graphite-950);
+  --sv-text-disabled: var(--sv-p-graphite-500);
+  --sv-focus: var(--sv-p-bone);
+  --sv-selection: var(--sv-p-graphite-775);
+  --sv-overlay-scrim: rgb(0 0 0 / 0.6);
+  --sv-hatch-ink: rgb(236 234 226 / 0.07);
+  --sv-pass-fg: var(--sv-p-green-300d);  --sv-pass-bg: var(--sv-p-green-900d);  --sv-pass-border: var(--sv-p-green-700d);
+  --sv-fail-fg: var(--sv-p-red-300d);    --sv-fail-bg: var(--sv-p-red-900d);    --sv-fail-border: var(--sv-p-red-700d);
+  --sv-unknown-fg: var(--sv-p-ochre-300d); --sv-unknown-bg: var(--sv-p-ochre-900d); --sv-unknown-border: var(--sv-p-ochre-700d);
+  --sv-stale-fg: var(--sv-p-rust-300d);  --sv-stale-bg: var(--sv-p-rust-900d);  --sv-stale-border: var(--sv-p-rust-700d);
+  --sv-info-fg: var(--sv-p-blue-300d);   --sv-info-bg: var(--sv-p-blue-900d);   --sv-info-border: var(--sv-p-blue-700d);
+  --sv-neutral-fg: var(--sv-p-graphite-650); --sv-neutral-bg: var(--sv-p-graphite-850); --sv-neutral-border: var(--sv-p-graphite-775);
+  --sv-blocked-fg: var(--sv-p-graphite-950); --sv-blocked-bg: var(--sv-p-red-300d);
+  --sv-shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sv-duration-fast: 0ms;
+    --sv-duration-base: 0ms;
+  }
+}
+

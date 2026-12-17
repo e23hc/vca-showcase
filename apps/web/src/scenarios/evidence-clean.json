@@ -1,0 +1,450 @@
+{
+  "checks": [
+    {
+      "componentId": "archify-delta",
+      "path": "packages/engine/vendor/archify/architecture-delta.mjs",
+      "line": 260,
+      "endLine": 278,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 260,
+        "lines": [
+          "export function compareArchitecture(base, head, evidence = {}) {",
+          "  requireComparableShape(base, 'base');",
+          "  requireComparableShape(head, 'head');",
+          "  const baseComponents = stableIndex(base.components, 'components', 'base');",
+          "  const headComponents = stableIndex(head.components, 'components', 'head');",
+          "  const shared = sorted([...baseComponents.keys()].filter((id) => headComponents.has(id)));",
+          "  if (!shared.length) {",
+          "    fail('delta/no-shared-component-id', 'The snapshots share no component id, so Archify cannot prove that they describe the same system.', {",
+          "      supportedFixes: ['preserve at least one authored component id across snapshots'],",
+          "    });",
+          "  }",
+          ""
+        ]
+      }
+    },
+    {
+      "componentId": "cli",
+      "path": "packages/cli/src/run.ts",
+      "line": 469,
+      "endLine": 488,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 469,
+        "lines": [
+          "}",
+          "",
+          "function resolveRequiredFile(",
+          "  flagValue: string | undefined,",
+          "  scenarioDir: string | undefined,",
+          "  fileName: string,",
+          "  flagName: string,",
+          "): string {",
+          "  const resolved = resolveScenarioFile(flagValue, scenarioDir, fileName);",
+          "  if (resolved === undefined) {",
+          "    throw new CliError(",
+          "      `Missing required input \"${fileName}\": pass --${flagName} <file> or --scenario <dir>.`,"
+        ]
+      }
+    },
+    {
+      "componentId": "engine-core",
+      "path": "packages/engine/src/conformance.ts",
+      "line": 73,
+      "endLine": 86,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 73,
+        "lines": [
+          "export function conformanceCompare(proposedGraph: unknown, observedGraph: unknown): ConformanceCompare {",
+          "  const proposed = graphOf(proposedGraph);",
+          "  const observed = graphOf(observedGraph);",
+          "  const components = compareMemberKind(idsOf(proposed.components), idsOf(observed.components), 'component');",
+          "  const connections = compareMemberKind(idsOf(proposed.connections), idsOf(observed.connections), 'connection');",
+          "  const all = [...components, ...connections];",
+          "  return {",
+          "    components,",
+          "    connections,",
+          "    unmetPlanned: all.filter((entry) => entry.status === 'unmet-planned').map((entry) => entry.id).sort(),",
+          "    unplanned: all.filter((entry) => entry.status === 'unplanned').map((entry) => entry.id).sort(),",
+          "  };"
+        ]
+      }
+    },
+    {
+      "componentId": "engine-core",
+      "path": "packages/engine/src/evaluate.ts",
+      "line": 400,
+      "endLine": 425,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 400,
+        "lines": [
+          "export function evaluateArchitectureChange(input: EvaluationInput): EvaluationReport {",
+          "  const current = normalizeSnapshot(input.current);",
+          "  const proposed = normalizeSnapshot(input.proposed);",
+          "  const observed = normalizeSnapshot(input.observed);",
+          "  const sourceVerification = input.sourceVerification;",
+          "",
+          "  const findings: Finding[] = [];",
+          "",
+          "  const currentToProposedOutcome = runCompare(current, proposed, 'current->proposed');",
+          "  const currentToObservedOutcome = runCompare(current, observed, 'current->observed');",
+          "  const proposedToObservedOutcome = runCompare(proposed, observed, 'proposed->observed');",
+          ""
+        ]
+      }
+    },
+    {
+      "componentId": "engine-core",
+      "path": "packages/engine/src/policy.ts",
+      "line": 96,
+      "endLine": 115,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 96,
+        "lines": [
+          "export function evaluatePolicy(observed: ArchitectureSnapshot, rules: readonly PolicyRule[]): Finding[] {",
+          "  const findings: Finding[] = [];",
+          "  if (observed === null || typeof observed !== 'object' || !Array.isArray(rules)) return findings;",
+          "",
+          "  const components = safeComponents(observed);",
+          "  const connections = safeConnections(observed);",
+          "  const componentsById = new Map(components.map((component) => [component.id, component]));",
+          "  const wrapped = wrappedComponentIds(observed);",
+          "",
+          "  for (const rule of rules) {",
+          "    if (rule === null || typeof rule !== 'object') continue;",
+          "    switch (rule.kind) {"
+        ]
+      }
+    },
+    {
+      "componentId": "report-exporter",
+      "path": "packages/engine/src/format.ts",
+      "line": 81,
+      "endLine": 100,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 81,
+        "lines": [
+          "export function formatReportText(report: EvaluationReport): string {",
+          "  const lines: string[] = [];",
+          "  lines.push(`Visual Change Assurance — ${report.title}`);",
+          "  lines.push(`Advisory status: ${report.advisoryStatus}`);",
+          "  lines.push(`Human review required: ${report.humanReviewRequired ? 'yes' : 'no'}`);",
+          "  lines.push(`Canonical digest: ${report.canonicalDigest}`);",
+          "  lines.push('');",
+          "  lines.push(report.advisoryNotice);",
+          "  lines.push('');",
+          "  lines.push('Summary:');",
+          "  lines.push(`  Errors: ${report.summary.errors}`);",
+          "  lines.push(`  Warnings: ${report.summary.warnings}`);"
+        ]
+      }
+    },
+    {
+      "componentId": "report-exporter",
+      "path": "packages/engine/src/format.ts",
+      "line": 178,
+      "endLine": 196,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 178,
+        "lines": [
+          "export function formatReportMarkdown(report: EvaluationReport): string {",
+          "  const lines: string[] = [];",
+          "  lines.push(`# ${report.title}`);",
+          "  lines.push('');",
+          "  lines.push(",
+          "    `**Advisory status:** \\`${report.advisoryStatus}\\` · **Human review required:** ${report.humanReviewRequired ? 'yes' : 'no'}`,",
+          "  );",
+          "  lines.push('');",
+          "  lines.push(`> ${report.advisoryNotice}`);",
+          "  lines.push('');",
+          "  lines.push(`**Canonical digest:** ${inlineCode(report.canonicalDigest)}`);",
+          "  lines.push('');"
+        ]
+      }
+    },
+    {
+      "componentId": "source-verifier",
+      "path": "packages/engine/src/node/verify-sources.ts",
+      "line": 224,
+      "endLine": 248,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 224,
+        "lines": [
+          "  );",
+          "}",
+          "",
+          "export function verifyArchitectureSources(",
+          "  snapshot: ArchitectureSnapshot,",
+          "  options: VerifyArchitectureSourcesOptions,",
+          "): SourceVerificationResult {",
+          "  const rawComponents =",
+          "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)",
+          "      ? (snapshot as { components?: unknown }).components",
+          "      : undefined;",
+          "  const components = Array.isArray(rawComponents) ? rawComponents : [];"
+        ]
+      }
+    },
+    {
+      "componentId": "web-ui",
+      "path": "apps/web/src/styles/tokens.css",
+      "line": 1,
+      "endLine": 20,
+      "status": "verified",
+      "excerpt": {
+        "startLine": 1,
+        "lines": [
+          "/* Design tokens adapted from prior personal architecture-workbench tokens (Apache-2.0, see NOTICE.md). */",
+          "/*",
+          " * Paper / graphite design tokens (v1).",
+          " * Canonical workbench token definitions for @vca/web.",
+          " * Three layers: primitives (--sv-p-*), semantic (--sv-*), component (--sv-c-*).",
+          " * Components and Tailwind utilities use semantic or component tokens only, never primitives.",
+          " * Rule: colour means state. The only chromatic tokens are the status families.",
+          " */",
+          "",
+          ":root {",
+          "  /* ---------- 1. Primitives: warm paper / graphite neutrals ---------- */",
+          "  --sv-p-paper-0: #fcfbf8;"
+        ]
+      }
+    }
+  ],
+  "byComponent": {
+    "archify-delta": [
+      {
+        "componentId": "archify-delta",
+        "path": "packages/engine/vendor/archify/architecture-delta.mjs",
+        "line": 260,
+        "endLine": 278,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 260,
+          "lines": [
+            "export function compareArchitecture(base, head, evidence = {}) {",
+            "  requireComparableShape(base, 'base');",
+            "  requireComparableShape(head, 'head');",
+            "  const baseComponents = stableIndex(base.components, 'components', 'base');",
+            "  const headComponents = stableIndex(head.components, 'components', 'head');",
+            "  const shared = sorted([...baseComponents.keys()].filter((id) => headComponents.has(id)));",
+            "  if (!shared.length) {",
+            "    fail('delta/no-shared-component-id', 'The snapshots share no component id, so Archify cannot prove that they describe the same system.', {",
+            "      supportedFixes: ['preserve at least one authored component id across snapshots'],",
+            "    });",
+            "  }",
+            ""
+          ]
+        }
+      }
+    ],
+    "cli": [
+      {
+        "componentId": "cli",
+        "path": "packages/cli/src/run.ts",
+        "line": 469,
+        "endLine": 488,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 469,
+          "lines": [
+            "}",
+            "",
+            "function resolveRequiredFile(",
+            "  flagValue: string | undefined,",
+            "  scenarioDir: string | undefined,",
+            "  fileName: string,",
+            "  flagName: string,",
+            "): string {",
+            "  const resolved = resolveScenarioFile(flagValue, scenarioDir, fileName);",
+            "  if (resolved === undefined) {",
+            "    throw new CliError(",
+            "      `Missing required input \"${fileName}\": pass --${flagName} <file> or --scenario <dir>.`,"
+          ]
+        }
+      }
+    ],
+    "engine-core": [
+      {
+        "componentId": "engine-core",
+        "path": "packages/engine/src/conformance.ts",
+        "line": 73,
+        "endLine": 86,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 73,
+          "lines": [
+            "export function conformanceCompare(proposedGraph: unknown, observedGraph: unknown): ConformanceCompare {",
+            "  const proposed = graphOf(proposedGraph);",
+            "  const observed = graphOf(observedGraph);",
+            "  const components = compareMemberKind(idsOf(proposed.components), idsOf(observed.components), 'component');",
+            "  const connections = compareMemberKind(idsOf(proposed.connections), idsOf(observed.connections), 'connection');",
+            "  const all = [...components, ...connections];",
+            "  return {",
+            "    components,",
+            "    connections,",
+            "    unmetPlanned: all.filter((entry) => entry.status === 'unmet-planned').map((entry) => entry.id).sort(),",
+            "    unplanned: all.filter((entry) => entry.status === 'unplanned').map((entry) => entry.id).sort(),",
+            "  };"
+          ]
+        }
+      },
+      {
+        "componentId": "engine-core",
+        "path": "packages/engine/src/evaluate.ts",
+        "line": 400,
+        "endLine": 425,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 400,
+          "lines": [
+            "export function evaluateArchitectureChange(input: EvaluationInput): EvaluationReport {",
+            "  const current = normalizeSnapshot(input.current);",
+            "  const proposed = normalizeSnapshot(input.proposed);",
+            "  const observed = normalizeSnapshot(input.observed);",
+            "  const sourceVerification = input.sourceVerification;",
+            "",
+            "  const findings: Finding[] = [];",
+            "",
+            "  const currentToProposedOutcome = runCompare(current, proposed, 'current->proposed');",
+            "  const currentToObservedOutcome = runCompare(current, observed, 'current->observed');",
+            "  const proposedToObservedOutcome = runCompare(proposed, observed, 'proposed->observed');",
+            ""
+          ]
+        }
+      },
+      {
+        "componentId": "engine-core",
+        "path": "packages/engine/src/policy.ts",
+        "line": 96,
+        "endLine": 115,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 96,
+          "lines": [
+            "export function evaluatePolicy(observed: ArchitectureSnapshot, rules: readonly PolicyRule[]): Finding[] {",
+            "  const findings: Finding[] = [];",
+            "  if (observed === null || typeof observed !== 'object' || !Array.isArray(rules)) return findings;",
+            "",
+            "  const components = safeComponents(observed);",
+            "  const connections = safeConnections(observed);",
+            "  const componentsById = new Map(components.map((component) => [component.id, component]));",
+            "  const wrapped = wrappedComponentIds(observed);",
+            "",
+            "  for (const rule of rules) {",
+            "    if (rule === null || typeof rule !== 'object') continue;",
+            "    switch (rule.kind) {"
+          ]
+        }
+      }
+    ],
+    "report-exporter": [
+      {
+        "componentId": "report-exporter",
+        "path": "packages/engine/src/format.ts",
+        "line": 81,
+        "endLine": 100,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 81,
+          "lines": [
+            "export function formatReportText(report: EvaluationReport): string {",
+            "  const lines: string[] = [];",
+            "  lines.push(`Visual Change Assurance — ${report.title}`);",
+            "  lines.push(`Advisory status: ${report.advisoryStatus}`);",
+            "  lines.push(`Human review required: ${report.humanReviewRequired ? 'yes' : 'no'}`);",
+            "  lines.push(`Canonical digest: ${report.canonicalDigest}`);",
+            "  lines.push('');",
+            "  lines.push(report.advisoryNotice);",
+            "  lines.push('');",
+            "  lines.push('Summary:');",
+            "  lines.push(`  Errors: ${report.summary.errors}`);",
+            "  lines.push(`  Warnings: ${report.summary.warnings}`);"
+          ]
+        }
+      },
+      {
+        "componentId": "report-exporter",
+        "path": "packages/engine/src/format.ts",
+        "line": 178,
+        "endLine": 196,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 178,
+          "lines": [
+            "export function formatReportMarkdown(report: EvaluationReport): string {",
+            "  const lines: string[] = [];",
+            "  lines.push(`# ${report.title}`);",
+            "  lines.push('');",
+            "  lines.push(",
+            "    `**Advisory status:** \\`${report.advisoryStatus}\\` · **Human review required:** ${report.humanReviewRequired ? 'yes' : 'no'}`,",
+            "  );",
+            "  lines.push('');",
+            "  lines.push(`> ${report.advisoryNotice}`);",
+            "  lines.push('');",
+            "  lines.push(`**Canonical digest:** ${inlineCode(report.canonicalDigest)}`);",
+            "  lines.push('');"
+          ]
+        }
+      }
+    ],
+    "source-verifier": [
+      {
+        "componentId": "source-verifier",
+        "path": "packages/engine/src/node/verify-sources.ts",
+        "line": 224,
+        "endLine": 248,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 224,
+          "lines": [
+            "  );",
+            "}",
+            "",
+            "export function verifyArchitectureSources(",
+            "  snapshot: ArchitectureSnapshot,",
+            "  options: VerifyArchitectureSourcesOptions,",
+            "): SourceVerificationResult {",
+            "  const rawComponents =",
+            "    snapshot !== null && typeof snapshot === 'object' && !Array.isArray(snapshot)",
+            "      ? (snapshot as { components?: unknown }).components",
+            "      : undefined;",
+            "  const components = Array.isArray(rawComponents) ? rawComponents : [];"
+          ]
+        }
+      }
+    ],
+    "web-ui": [
+      {
+        "componentId": "web-ui",
+        "path": "apps/web/src/styles/tokens.css",
+        "line": 1,
+        "endLine": 20,
+        "status": "verified",
+        "excerpt": {
+          "startLine": 1,
+          "lines": [
+            "/* Design tokens adapted from prior personal architecture-workbench tokens (Apache-2.0, see NOTICE.md). */",
+            "/*",
+            " * Paper / graphite design tokens (v1).",
+            " * Canonical workbench token definitions for @vca/web.",
+            " * Three layers: primitives (--sv-p-*), semantic (--sv-*), component (--sv-c-*).",
+            " * Components and Tailwind utilities use semantic or component tokens only, never primitives.",
+            " * Rule: colour means state. The only chromatic tokens are the status families.",
+            " */",
+            "",
+            ":root {",
+            "  /* ---------- 1. Primitives: warm paper / graphite neutrals ---------- */",
+            "  --sv-p-paper-0: #fcfbf8;"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "TypeScript Order Service (Extracted)",
+    "subtitle": "Automatically extracted from TypeScript source modules via @vca/extractor-ts",
+    "extraction": {
+      "tool": "@vca/extractor-ts",
+      "method": "typescript-compiler-api",
+      "status": "complete",
+      "analyzedFiles": 5,
+      "mappedFiles": 5,
+      "unmappedFiles": [],
+      "unresolvedImports": [],
+      "diagnostics": [],
+      "limitations": [
+        "Static TypeScript AST import/export resolution only; does not observe runtime calls, dynamic dispatch, reflection, or communication protocols.",
+        "External npm and node:* packages are excluded unless mapped explicitly."
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "api",
+      "type": "frontend",
+      "label": "Orders API",
+      "sublabel": "HTTP controller boundary",
+      "tag": "API",
+      "icon": "node-js",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        200,
+        66
+      ],
+      "fields": {
+        "description": "Entry controller translating requests into application service calls.",
+        "constraint": "Must delegate to application or reporting; direct infrastructure access is forbidden."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/api/orders-controller.ts",
+          "line": 1,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "type": "backend",
+      "label": "Order Application",
+      "sublabel": "Use-case orchestration",
+      "tag": "APP",
+      "icon": "typescript",
+      "pos": [
+        320,
+        100
+      ],
+      "size": [
+        210,
+        66
+      ],
+      "fields": {
+        "description": "Coordinates domain entities and persistence adapters for order workflows."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/application/order-service.ts",
+          "line": 1,
+          "end_line": 16
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Order Domain",
+      "sublabel": "Pure business types & invariants",
+      "tag": "DOM",
+      "icon": "typescript",
+      "pos": [
+        610,
+        180
+      ],
+      "size": [
+        200,
+        66
+      ],
+      "fields": {
+        "description": "Core Order entity and pricing rules.",
+        "constraint": "Zero dependencies on API or infrastructure layers."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/domain/order.ts",
+          "line": 1,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "type": "database",
+      "label": "Order Repository",
+      "sublabel": "Persistence adapter",
+      "tag": "INFRA",
+      "icon": "postgresql",
+      "pos": [
+        320,
+        320
+      ],
+      "size": [
+        210,
+        66
+      ],
+      "fields": {
+        "description": "Repository implementation storing and retrieving Order records."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/infrastructure/order-repository.ts",
+          "line": 1,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "type": "backend",
+      "label": "Audit Reporting",
+      "sublabel": "Read-only summary formatter",
+      "tag": "RPT",
+      "icon": "typescript",
+      "pos": [
+        320,
+        440
+      ],
+      "size": [
+        210,
+        66
+      ],
+      "fields": {
+        "description": "Produces audit summaries from Order domain types (type-only domain dependency)."
+      },
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/reporting/audit-summary.ts",
+          "line": 1,
+          "end_line": 11
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "api-to-application",
+      "from": "api",
+      "to": "application",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/api/orders-controller.ts",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "api-to-reporting",
+      "from": "api",
+      "to": "reporting",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/api/orders-controller.ts",
+          "line": 2,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "id": "application-to-domain",
+      "from": "application",
+      "to": "domain",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/application/order-service.ts",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "application-to-infrastructure",
+      "from": "application",
+      "to": "infrastructure",
+      "label": "static import (value)",
+      "dependencyKind": "value",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/application/order-service.ts",
+          "line": 2,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "id": "infrastructure-to-domain",
+      "from": "infrastructure",
+      "to": "domain",
+      "label": "static import (type-only)",
+      "dependencyKind": "type-only",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/infrastructure/order-repository.ts",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "id": "reporting-to-domain",
+      "from": "reporting",
+      "to": "domain",
+      "label": "static import (type-only)",
+      "dependencyKind": "type-only",
+      "provenance": "extracted",
+      "sources": [
+        {
+          "path": "src/reporting/audit-summary.ts",
+          "line": 1,
+          "end_line": 1
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Core Logic",
+      "wraps": [
+        "application",
+        "domain"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Edge & Adapters",
+      "wraps": [
+        "api",
+        "infrastructure",
+        "reporting"
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "overall",
+      "label": "All Layers",
+      "elements": [
+        "api",
+        "application",
+        "domain",
+        "infrastructure",
+        "reporting"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Core & Adapters",
+      "elements": [
+        "api",
+        "application",
+        "domain",
+        "infrastructure"
+      ]
+    }
+  ]
+}
